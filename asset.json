@@ -1,23 +1,115 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "candle",
   "title": "Candle",
   "description": "An adjustable candle for Blender, new or part burnt, with drips and a twisted wick.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/candle",
-  "tags": [
-    "1800s",
-    "candle",
-    "light",
-    "tallow",
-    "wax",
-    "wick"
-  ],
+  "tags": ["1800s", "candle", "light", "tallow", "wax", "wick"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {
+      "id": "new-candle-200",
+      "name": "New candle 200",
+      "offer": {"kind": "node_group", "name": "Candle"},
+      "settings": {"Seed": 1, "Length": 0.2, "Burnt": 0.0, "Drips": 0.0, "Taper": 0.25}
+    },
+    {
+      "id": "burnt-candle-95",
+      "name": "Burnt candle 95",
+      "offer": {"kind": "node_group", "name": "Candle"},
+      "settings": {"Seed": 2, "Length": 0.095, "Burnt": 0.8, "Drips": 0.65}
+    },
+    {
+      "id": "candle-stub-35",
+      "name": "Candle stub 35",
+      "offer": {"kind": "node_group", "name": "Candle"},
+      "settings": {"Seed": 3, "Length": 0.035, "Burnt": 1.0, "Drips": 0.8, "Drip length": 0.025, "Wick length": 0.008}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Candle",
+        "kind": "node_group",
+        "file": "Candle.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {
+            "name": "Length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.15,
+            "min": 0.01,
+            "max": 1.0,
+            "description": "Of the tallow, without the wick"
+          },
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.021, "min": 0.005, "max": 0.1, "description": "At the bottom"},
+          {
+            "name": "Taper",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.12,
+            "min": 0.0,
+            "max": 0.8,
+            "description": "Dipped candles are thinner at the top"
+          },
+          {
+            "name": "Burnt",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.6,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "0 is new. Above 0 the top is melted and the wick is black"
+          },
+          {
+            "name": "Drips",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How many runs of tallow there are down the sides"
+          },
+          {
+            "name": "Drip length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.045,
+            "min": 0.002,
+            "max": 0.5,
+            "description": "The longest one"
+          },
+          {"name": "Wick length", "type": "number", "unit": "m", "default": 0.011, "min": 0.001, "max": 0.1},
+          {"name": "Wick width", "type": "number", "unit": "m", "default": 0.0026, "min": 0.0005, "max": 0.02},
+          {"name": "Wick bend", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 1.0},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different candle for each number"},
+          {
+            "name": "Unevenness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "0 comes from a mould, and 1 is dipped by hand"
+          },
+          {"name": "Handling", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0, "description": "Dents, and dirt"}
+        ],
+        "slots": ["Tallow", "Wick"],
+        "attributes": ["UVMap", "cavity", "grime", "soot"]
+      },
+      {"name": "Candle", "kind": "object", "file": "Candle.blend"}
+    ]
   }
 }
